@@ -12,8 +12,13 @@ from validation.csv_validator import (
 )
 
 
+print("=" * 45)
+print("       UNIVERSITY SESSION SCHEDULER")
+print("=" * 45)
+
+
 # Step 1: Validate CSV files
-print("Validating CSV files...")
+print("\n[1] Validating CSV files...")
 
 for filename in EXPECTED_HEADERS:
     validate_headers(filename)
@@ -25,15 +30,15 @@ year_errors = validate_course_cohort_years()
 
 if year_errors:
     for error in year_errors:
-        print(error)
+        print("  -", error)
 
-    raise SystemExit("CSV validation failed.")
+    raise SystemExit("\nCSV validation failed.")
 
-print("CSV validation passed.")
+print("  [OK] All CSV files are valid.")
 
 
 # Step 2: Load project data
-print("\nLoading project data...")
+print("\n[2] Loading project data...")
 
 data = load_all_data()
 
@@ -41,15 +46,16 @@ sessions = data["sessions"]
 teachers = data["teachers"]
 rooms = data["rooms"]
 
-print("Sessions:", len(sessions))
-print("Teachers:", len(teachers))
-print("Rooms:", len(rooms))
+print(f"  Sessions: {len(sessions)}")
+print(f"  Teachers: {len(teachers)}")
+print(f"  Rooms: {len(rooms)}")
 
 
 # Step 3: Run DFS
-print("\nStarting DFS...")
+print("\n[3] Starting DFS scheduling...")
 
 result = solve(sessions, teachers, rooms)
+
 
 if result["status"] == "SUCCESS":
     errors = validate_schedule(
@@ -60,29 +66,51 @@ if result["status"] == "SUCCESS":
     )
 
     if errors:
-        print("\nSchedule validation FAILED:")
+        print("\n  [FAILED] Schedule validation:")
 
         for error in errors:
-            print(error)
+            print("  -", error)
 
     else:
-        print("\nSchedule validation PASSED!")
+        print("  [OK] Schedule validation passed.")
 
 
 # Step 4: Display result
-print("\n--- SCHEDULING RESULT ---")
-print("Status:", result["status"])
+print("\n" + "=" * 45)
+print("              FINAL RESULT")
+print("=" * 45)
 
 if result["status"] == "SUCCESS":
     placements = result["placements"]
 
-    print("Scheduled sessions:", len(placements))
+    print("Status: SUCCESS")
+    print(f"Scheduled sessions: {len(placements)}")
+
+    days = {
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday"
+    }
+
+    print("\n--- FINAL SCHEDULE ---")
 
     for placement in placements.values():
-        print(placement)
+        day = days.get(placement.day, placement.day)
+
+        print(f"\nSession ID : {placement.session_id}")
+        print(f"Day        : {day}")
+        print(f"Start Time : {placement.start}")
+        print(f"Room       : {placement.room_id}")
+        print("-" * 30)
 
 elif result["status"] == "NO_SOLUTION":
-    print("No valid timetable found.")
+    print("Status: NO SOLUTION")
+    print("No valid timetable could be generated.")
 
 elif result["status"] == "TIMEOUT":
+    print("Status: TIMEOUT")
     print("Scheduling exceeded the time limit.")
+
+print("=" * 45)
