@@ -1,10 +1,10 @@
 ﻿room_id,name,type
-R01,مدرج 1,hall
-R02,مدرج 2,hall
-R03,مدرج 3,hall
-R04,مخبر 1,lab
-R05,مخبر 2,lab
-R06,مخبر 3,lab
-R07,مخبر 4,lab
-R08,مخبر 5,lab
-R09,مخبر 6,lab
+R01,Hall 1,hall
+R02,Hall 2,hall
+R03,Hall 3,hall
+R04,Lab 1,lab
+R05,Lab 2,lab
+R06,Lab 3,lab
+R07,Lab 4,lab
+R08,Lab 5,lab
+R09,Lab 6,lab
